@@ -1,0 +1,71 @@
+# Docker构建和部署忽略文件
+
+# Python缓存文件
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# 虚拟环境
+pandasai_env/
+venv/
+env/
+
+# IDE文件
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# 日志文件
+*.log
+logs/
+
+# 环境变量文件
+.env
+.env.local
+.env.production
+
+# 临时文件
+.tmp/
+temp/
+
+# 数据文件
+data/uploads/*
+!data/uploads/.gitkeep
+
+# 图表文件
+charts/
+!charts/.gitkeep
+
+# Git文件
+.git/
+.gitignore
+
+# 文档文件
+*.md
+!README.md
+
+# 测试文件
+test_*.py
+*_test.py
+
+# Docker文件
+.dockerignore
+docker-compose.yml

@@ -1,0 +1,58 @@
+version: '3.8'
+
+services:
+  pandasai-api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: pandasai-fastapi-mcp
+    ports:
+      - "${SERVER_PORT:-8000}:${SERVER_PORT:-8000}"
+    environment:
+      # LLM配置
+      - LLM_API_KEY=${LLM_API_KEY}
+      - LLM_API_URL=${LLM_API_URL:-https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions}
+      - LLM_API_MODEL=${LLM_API_MODEL:-qwen3-30b-a3b-instruct-2507}
+      - LLM_TEMPERATURE=${LLM_TEMPERATURE:-0.7}
+      
+      # 服务器配置
+      - SERVER_HOST=${SERVER_HOST:-0.0.0.0}
+      - SERVER_PORT=${SERVER_PORT:-8000}
+      
+      # Python环境配置
+      - PYTHONUNBUFFERED=1
+      - PYTHONDONTWRITEBYTECODE=1
+      - PYTHONPATH=/app
+    
+    volumes:
+      # 持久化数据目录
+      - ./data:/app/data
+      - ./logs:/app/logs
+      - ./charts:/app/charts
+    
+    env_file:
+      - .env
+    
+    restart: unless-stopped
+    
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:${SERVER_PORT:-8000}/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+
+  # 可选：添加Redis缓存服务
+  redis:
+    image: redis:7-alpine
+    container_name: pandasai-redis
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    restart: unless-stopped
+    profiles:
+      - "with-redis"  # 使用 docker-compose --profile with-redis up 启动
+    
+volumes:
+  redis_data:
